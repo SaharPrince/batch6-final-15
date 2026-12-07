@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            box-sizing: border-box;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        input {
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Grade Calculator</h2>
+
+        <input
+            type="number"
+            id="marks"
+            placeholder="Enter your marks (0-100)"
+            min="0"
+            max="100"
+        >
+
+        <button onclick="calculateGrade()">
+            Calculate Grade
+        </button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function getGrade(marks) {
+            if (marks >= 80) {
+                return "A";
+            } else if (marks >= 60) {
+                return "B";
+            } else if (marks >= 40) {
+                return "C";
+            } else {
+                return "Fail";
+            }
+        }
+
+        function calculateGrade() {
+            const input = document.getElementById("marks");
+            const result = document.getElementById("result");
+
+            const marks = Number(input.value);
+
+            if (input.value.trim() === "" ||
+                !Number.isFinite(marks) ||
+                marks < 0 || marks > 100) {
+                result.textContent = "Please enter marks between 0 and 100.";
+                return;
+            }
+
+            const grade = getGrade(marks);
+
+            result.textContent = "Your Grade: " + grade;
+        }
+    </script>
+
+</body>
+</html>
