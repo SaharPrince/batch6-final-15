@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northfield Supply – Outdoor gear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#">Northfield Supply</a>
+    <input id="search" type="search" placeholder="Search gear" aria-label="Search gear">
+    <button id="cart-btn" class="cart-btn" aria-label="Open cart">Cart <span id="cart-count">0</span></button>
+  </header>
+
+  <section class="hero">
+    <h1>Gear that’s still working<br>when the trail stops.</h1>
+    <p>Tents, packs and cook kits, tested for three seasons before we sell them. Free shipping over $100.</p>
+  </section>
+
+  <main>
+    <nav id="filters" class="filters" aria-label="Categories"></nav>
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Your cart</h2>
+      <button id="close-cart" aria-label="Close cart">Close</button>
+    </div>
+    <ul id="cart-items" class="cart-items"></ul>
+    <div class="totals" id="totals"></div>
+    <form id="checkout" class="checkout">
+      <input name="name" placeholder="Full name" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="address" placeholder="Shipping address" required>
+      <button type="submit" class="primary" id="place-order">Place order</button>
+    </form>
+    <p id="message" class="message" role="status"></p>
+  </aside>
+  <div id="scrim" class="scrim"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
